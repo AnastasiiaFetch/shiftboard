@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shiftboard</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<main>
+  <h1>Shiftboard</h1>
+  <section class="panel" aria-labelledby="add-shift">
+    <h2 id="add-shift">Schedule a shift</h2>
+    <form id="shift-form">
+      <div class="fields">
+        <label>Team member <input name="member" maxlength="70" required></label>
+        <label>Role <input name="role" maxlength="70" required></label>
+        <label>Starts <input name="start" type="datetime-local" required></label>
+        <label>Ends <input name="end" type="datetime-local" required></label>
+      </div>
+      <p class="message" id="message" role="status"></p>
+      <button type="submit">Schedule shift</button>
+    </form>
+  </section>
+  <section class="panel" aria-labelledby="schedule">
+    <div class="toolbar">
+      <h2 id="schedule">Schedule</h2>
+      <label>Filter by team member <input id="search" type="search"></label>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Team member</th><th scope="col">Role</th><th scope="col">Starts</th><th scope="col">Ends</th><th scope="col">Actions</th></tr></thead>
+        <tbody id="shifts"></tbody>
+      </table>
+    </div>
+    <p id="empty" role="status" hidden></p>
+  </section>
+</main>
+</body>
+</html>
