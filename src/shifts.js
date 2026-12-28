@@ -34,6 +34,15 @@ export const scheduleShift = (shifts, input) => {
   };
 };
 
+export const formatShiftDuration = ({ start, end }) => {
+  const minutes = Math.floor((end - start) / 60_000);
+  const hours = Math.floor(minutes / 60);
+  const remainder = minutes % 60;
+
+  if (!hours) return `${minutes}m`;
+  return remainder ? `${hours}h ${remainder}m` : `${hours}h`;
+};
+
 export const matchingShifts = (shifts, search) => {
   const term = search.trim().toLowerCase();
 

@@ -162,13 +162,13 @@ li div:first-child span {
   .dates {
     flex-direction: column;
   }
-  .dates span {
+  .dates [aria-hidden='true'] {
     display: none;
   }
-  time:first-child::before {
+  .dates > time::before {
     content: 'Start · ';
   }
-  time:last-child::before {
+  .dates > .shift-end > time::before {
     content: 'End · ';
   }
 }
